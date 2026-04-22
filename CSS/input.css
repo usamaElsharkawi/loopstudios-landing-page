@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* Breakpoints */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 976px;
+  --breakpoint-xl: 1440px;
+
+  /* Colors */
+  --color-dark-gray: hsl(0, 0%, 55%);
+  --color-very-dark-gray: hsl(0, 0%, 41%);
+
+  /* Fonts */
+  --font-sans: 'Josefin Sans', sans-serif;
+  --font-alata: 'Alata', sans-serif;
+
+  /* Custom Backgrounds for Oxide Engine */
+  --background-image-hero-desktop: url('../images/desktop/image-hero.jpg');
+  --background-image-hero-mobile: url('../images/mobile/image-hero.jpg');
+}
+
+@layer base {
+  body {
+    @apply font-alata;
+  }
+}
+
+/* Custom Nav Hover Underline */
+.nav-link {
+  @apply relative cursor-pointer pb-2;
+}
+
+.nav-link::after {
+  content: "";
+  @apply absolute bottom-0 left-1/2 h-0.5 w-0 bg-white transition-all duration-300 -translate-x-1/2;
+}
+
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+/* Creation Card Gradient Overlay */
+.item-gradient {
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.item-container:hover .item-gradient {
+  @apply bg-white/70;
+}
